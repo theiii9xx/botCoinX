@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem \"G:\\\\Code web\" -Recurse -File | Select-Object @{n='Path';e={$_.FullName.Replace\\('G:\\\\Code web\\\\',''\\)}}, @{n='KB';e={[math]::Round\\($_.Length/1KB,1\\)}} | Format-Table -AutoSize)",
+      "PowerShell(Get-Process powershell -EA SilentlyContinue | Where-Object { $_.Id -ne $PID } | Stop-Process -Force -EA SilentlyContinue; Start-Process powershell -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','G:\\\\Code web\\\\serve.ps1' -WindowStyle Hidden; Start-Sleep -Seconds 2; try { $r = Invoke-WebRequest http://localhost:4173/ -UseBasicParsing -TimeoutSec 5; \"Server OK \" + $r.StatusCode } catch { \"ERR: \" + $_.Exception.Message })",
+      "PowerShell(& 'G:\\\\Code web\\\\serve.ps1')",
+      "PowerShell(Start-Sleep -Seconds 2; try { $r = Invoke-WebRequest http://localhost:4173/ -UseBasicParsing -TimeoutSec 5; \"Server OK \" + $r.StatusCode + \" — index length \" + $r.Content.Length } catch { \"ERR: \" + $_.Exception.Message })",
+      "PowerShell(& 'G:\\\\Code web\\\\_cap.ps1')",
+      "Bash(git init *)",
+      "Bash(git remote *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git config *)"
+    ]
+  }
+}
