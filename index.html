@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trading Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="dashboard-shell">
+
+    <aside class="sidebar">
+      <div class="logo-wrap">
+        <div class="logo-l" aria-label="Lunox logo"></div>
+      </div>
+
+      <nav class="menu">
+        <a class="menu-item active" href="#"><span class="menu-icon grid"></span>Dashboard</a>
+        <a class="menu-item" href="#"><span class="menu-icon wallet"></span>Ví của tôi</a>
+        <a class="menu-item" href="#"><span class="menu-icon bot"></span>Cấu hình Bot</a>
+        <a class="menu-item" href="#"><span class="menu-icon dca"></span>Smart DCA <b>HOT</b></a>
+        <a class="menu-item" href="#"><span class="menu-icon users"></span>Affiliate <b>HOT</b></a>
+        <a class="menu-item" href="#"><span class="menu-icon calendar"></span>Lịch kinh tế</a>
+        <a class="menu-item" href="#"><span class="menu-icon history"></span>Lịch sử Trade</a>
+        <a class="menu-item" href="#"><span class="menu-icon trend"></span>Trading Demo</a>
+        <a class="menu-item" href="#"><span class="menu-icon liquid"></span>Biểu đồ Liquid</a>
+      </nav>
+
+      <div class="account-rate">
+        <p>Hiệu suất tài khoản</p>
+        <div class="rate-ring" style="--rate:66.8">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="48"/>
+            <circle cx="60" cy="60" r="48"/>
+          </svg>
+          <strong>66.8%</strong>
+        </div>
+        <span>Win Rate<br />43 tổng lệnh</span>
+      </div>
+
+      <button class="logout-btn">Đăng xuất</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1>Trading Dashboard</h1>
+        <div class="quick-stats">
+          <span>Tổng lệnh: 43 (1 đang mở)</span>
+          <b>PnL 7 ngày: +330590.67</b>
+        </div>
+        <button class="top-icon">⌘</button>
+        <button class="top-icon">↗</button>
+        <button class="close">×</button>
+      </header>
+
+      <section class="demo-bar">
+        <span>DEMO</span>
+        <p>Dữ liệu xem trước</p>
+        <button>Đăng nhập</button>
+      </section>
+
+      <section class="stats-row">
+        <article class="metric-card pnl-card">
+          <div>
+            <span>PnL 7 ngày</span>
+            <strong class="positive">+330590.67</strong>
+            <small>Trong tuần: +9722.53</small>
+          </div>
+          <em>Lãi</em>
+          <img class="pnl-robot" src="assets/pnl-robot-Photoroom.png" alt="" />
+        </article>
+        <article class="metric-card">
+          <span>Tổng lệnh</span>
+          <strong>43</strong>
+          <small>1 đang mở · 42 đã đóng</small>
+        </article>
+        <article class="metric-card">
+          <span>Win Rate</span>
+          <strong class="positive">66.8%</strong>
+          <small>Dựa trên 42 lệnh đã đóng</small>
+        </article>
+        <article class="metric-card">
+          <span>Lệnh tốt nhất</span>
+          <strong class="positive">+$2196.53</strong>
+          <small>Tỉ suất: +108%</small>
+        </article>
+      </section>
+
+      <section class="workbench">
+        <svg class="card-connectors" viewBox="0 0 1110 250" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="connectorGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0"    stop-color="#ffd37a" stop-opacity="0.05" />
+              <stop offset="0.45" stop-color="#ffd37a" stop-opacity="0.85" />
+              <stop offset="1"    stop-color="#21d984" stop-opacity="0.62" />
+            </linearGradient>
+            <filter id="connectorGlow" x="-20%" y="-60%" width="140%" height="220%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g class="connector-soft" filter="url(#connectorGlow)">
+            <path d="M135 58 C180 108 302 96 452 188 C492 212 520 220 555 228" />
+            <path d="M405 58 C428 112 493 146 555 228" />
+            <path d="M678 58 C650 116 604 162 555 228" />
+            <path d="M950 58 C866 118 732 124 640 188 C602 214 578 220 555 228" />
+          </g>
+          <g class="connector-core">
+            <path d="M135 58 C180 108 302 96 452 188 C492 212 520 220 555 228" />
+            <path d="M405 58 C428 112 493 146 555 228" />
+            <path d="M678 58 C650 116 604 162 555 228" />
+            <path d="M950 58 C866 118 732 124 640 188 C602 214 578 220 555 228" />
+          </g>
+          <g class="connector-dots">
+            <circle cx="135" cy="58"  r="4" />
+            <circle cx="405" cy="58"  r="4" />
+            <circle cx="678" cy="58"  r="4" />
+            <circle cx="950" cy="58"  r="4" />
+            <circle cx="555" cy="228" r="5" />
+          </g>
+        </svg>
+
+        <img class="chart-3d" src="assets/ChatGPT Image 17_11_24 21 thg 6, 2026.png" alt="" />
+        <img class="chart-character" src="assets/ChatGPT Image 21_59_55 21 thg 6, 2026-Photoroom.png" alt="" />
+
+        <section class="bot-block">
+          <div class="bot-config">
+            <h2>Cấu hình Bot</h2>
+            <p>2 lệnh đang mở</p>
+            <span>◷ 28d 14h 32m</span>
+            <button id="botRun">▮▮ Đang chạy</button>
+          </div>
+          <div class="console-machine" aria-hidden="true"></div>
+          <img class="console-robot" src="assets/ChatGPT Image 21_42_17 21 thg 6, 2026-Photoroom.png" alt="" />
+          <div class="bot-numbers">
+            <div>
+              <span>Tổng PnL</span>
+              <b class="positive">+385990.57</b>
+            </div>
+            <div>
+              <span>ROI</span>
+              <b class="positive">+274.94%</b>
+            </div>
+            <div>
+              <span>Drawdown</span>
+              <b class="negative">-12.12%</b>
+            </div>
+          </div>
+        </section>
+
+        <section class="calendar-block">
+          <div class="block-head">
+            <h2>▣ Lịch kinh tế</h2>
+            <a href="#">Xem tất cả</a>
+          </div>
+          <article class="event low">
+            <time>17:00</time>
+            <div><b>US NFIB Business Optimism Index</b><small>Dự kiến: 98 | Trước: 95.9</small></div>
+            <strong>THẤP</strong>
+          </article>
+          <article class="event medium">
+            <time>19:15</time>
+            <div><b>US ADP Employment Change</b><small>Dự kiến: -- | Trước: 37K</small></div>
+            <strong>TRUNG BÌNH</strong>
+          </article>
+          <article class="event medium">
+            <time>19:30</time>
+            <div><b>US Imports</b><small>Dự kiến: -- | Trước: 381.2</small></div>
+            <strong>TRUNG BÌNH</strong>
+          </article>
+        </section>
+
+        <div class="settings-list">
+          <label><input type="checkbox" checked><span></span>Đảm bảo thanh khoản</label>
+          <label><input type="checkbox" checked><span></span>Tăng volum khi tín hiệu SA mạnh</label>
+          <label><input type="checkbox"><span></span>Lịch kinh tế</label>
+          <label><input type="checkbox" checked><span></span>Tự động dừng khi có tin quan trọng</label>
+        </div>
+
+      </section>
+    </main>
+
+  </div>
+
+  <button class="guide-btn">Hướng dẫn sử dụng A-Z ⓘ</button>
+  <button class="telegram-btn">↗</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
