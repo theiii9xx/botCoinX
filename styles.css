@@ -311,11 +311,103 @@ button { cursor: pointer; }
 
 .pnl-card {
   justify-content: center;
-  padding-right: 28px; /* robot overflows via absolute, không cần padding lớn */
+  padding-right: 28px;
+  perspective: 1000px;
+  cursor: pointer;
 }
+
+/* ─── Card flip ──────────────────────────────────────────── */
+.card-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(.4,0,.2,1);
+}
+.pnl-card:hover .card-inner { transform: rotateY(180deg); }
+.pnl-card:hover { background: none; filter: none; }
+
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 28px 20px 40px;
+}
+.card-back {
+  transform: rotateY(180deg);
+  align-items: center;
+  padding: 16px 18px;
+  gap: 10px;
+  background: url("assets/ChatGPT Image 21_44_19 25 thg 6, 2026-Photoroom.png") center / 100% 100% no-repeat;
+}
+
 /* Giới hạn text pnl-card trong 55% chiều rộng để nhường chỗ robot bên phải */
-.pnl-card > div { max-width: 55%; }
+.card-front > div { max-width: 55%; }
 .pnl-card strong { font-size: clamp(16px, 1.5vw, 22px); letter-spacing: -.05em; }
+
+/* Mặt sau — nội dung chi tiết */
+.back-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: rgba(230,234,242,.58);
+}
+.daily-pnl {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  width: 100%;
+}
+.daily-pnl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 2px;
+  background: rgba(0,0,0,.35);
+  border-radius: 6px;
+  border: 1px solid rgba(255,211,122,.15);
+}
+.daily-pnl b {
+  font-family: Orbitron, sans-serif;
+  font-size: 7.5px;
+  letter-spacing: -.01em;
+  line-height: 1;
+}
+.daily-pnl span {
+  font-size: 9px !important;
+  font-weight: 700;
+  color: var(--muted) !important;
+  text-transform: uppercase;
+  margin-bottom: 0 !important;
+  letter-spacing: .04em;
+}
+.back-total {
+  width: 100%;
+  text-align: center;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255,211,122,.22);
+}
+.back-total > span {
+  display: block;
+  font-size: 10px !important;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted) !important;
+  margin-bottom: 4px !important;
+}
+.back-total > strong {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(14px, 1.4vw, 20px);
+  letter-spacing: -.04em;
+}
 .pnl-card em {
   position: absolute;
   right: 20px; top: 12px;
