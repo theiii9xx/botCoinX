@@ -1,13 +1,16 @@
-"""Quản trị rủi ro: tính lot theo % vốn, SL/TP theo ATR, kiểm tra giới hạn."""
+"""Quản trị rủi ro: tính lot theo % vốn, SL/TP theo %, kiểm tra giới hạn."""
 import MetaTrader5 as mt5
 import config as C
 
 
-def sl_tp(side: str, price: float, atr: float):
-    """Tính giá SL và TP từ ATR."""
+def sl_tp(side: str, price: float, atr: float = None):
+    """Tính giá SL và TP theo %. SL = 1% cách entry, TP = 2% cách entry."""
+    sl_dist = price * (C.SL_PERCENT / 100)
+    tp_dist = price * (C.TP_PERCENT / 100)
+
     if side == "buy":
-        return price - atr * C.SL_ATR_MULT, price + atr * C.TP_ATR_MULT
-    return price + atr * C.SL_ATR_MULT, price - atr * C.TP_ATR_MULT
+        return price - sl_dist, price + tp_dist
+    return price + sl_dist, price - tp_dist
 
 
 def lot_size(symbol: str, price: float, sl: float) -> float:

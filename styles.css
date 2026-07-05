@@ -594,7 +594,7 @@ button { cursor: pointer; }
 }
 .bot-config p    { margin: 0 0 8px; color: #cfa15d; font-size: 13px; }
 .bot-config span { display: block; color: var(--green); font-size: 13px; font-weight: 800; }
-.bot-config button {
+.bot-config button.bot-toggle {
   opacity: 1;
   pointer-events: auto;
   position: absolute;
@@ -735,6 +735,9 @@ button { cursor: pointer; }
   .liquid-block    { position: static; transform: none; width: auto; }
   .terrain-frame   { transform: none; }
   .card-connectors { display: none; }
+  .chart-3d,
+  .chart-character { display: none; }
+  .console-robot   { right: 0; }
   .console-machine::before { width: min(520px, 96vw); }
   .pnl-robot       { width: 100px; right: -8px; bottom: -10px; }
   .guide-btn,
@@ -744,3 +747,53 @@ button { cursor: pointer; }
   .stats-row            { grid-template-columns: 1fr; }
   .quick-stats, .top-icon { display: none; }
 }
+
+/* ─── Live bot status (bot/bot_status.json) ─────────────── */
+.bot-config .bot-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+}
+.bot-live em { font-style: normal; }
+.bot-live i {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #21d984;
+  box-shadow: 0 0 8px rgba(33,217,132,.85);
+  animation: botPulse 1.6s ease-in-out infinite;
+}
+.bot-config .bot-live.offline { color: #8b93a3; }
+.bot-live.offline i { background: #6b7280; box-shadow: none; animation: none; }
+.bot-config .bot-live.halted { color: #ff7b7b; }
+.bot-live.halted i { background: #ff5d5d; box-shadow: 0 0 8px rgba(255,93,93,.85); }
+@keyframes botPulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .35; }
+}
+
+.demo-bar span.live {
+  color: #ff8f8f;
+  background: rgba(255,93,93,.14);
+  border-color: rgba(255,93,93,.4);
+}
+
+.bot-events {
+  list-style: none;
+  margin: 12px auto 0;
+  padding: 8px 12px;
+  max-width: 360px;
+  text-align: left;
+  font-size: 10.5px;
+  color: #cfd3dc;
+  background: rgba(6, 9, 14, 0.82);
+  border: 1px solid rgba(217, 157, 69, 0.28);
+  border-radius: 8px;
+  position: relative;
+  z-index: 6;
+}
+.bot-events li { padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
+.bot-events li:last-child { border-bottom: 0; }

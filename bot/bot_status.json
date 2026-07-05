@@ -1,0 +1,19 @@
+{
+  "updated": "2026-07-05T10:15:32",
+  "mode": "DEMO",
+  "running": true,
+  "halted": false,
+  "ai_mode": "analyst",
+  "balance": 10000.0,
+  "equity": 10072.8,
+  "daily_pl_percent": 0.73,
+  "open_positions": [
+    { "symbol": "EURUSD", "type": "buy", "volume": 0.20, "profit": 42.8, "ai_confidence": 82, "sl_pct": -1.0, "tp_pct": 2.0 },
+    { "symbol": "XAUUSD", "type": "sell", "volume": 0.08, "profit": 30.0, "ai_confidence": 75, "sl_pct": -1.0, "tp_pct": 2.0 }
+  ],
+  "events": [
+    "EURUSD: VÀO BUY 0.05 lot (AI confidence 82%) | EMA9 cắt lên, RSI=58, xu hướng tăng mạnh",
+    "XAUUSD: VÀO SELL 0.02 lot (AI confidence 75%) | EMA9 xuống, RSI=41, áp lực bán",
+    "GBPUSD: confidence thấp (45%) - đi ngang, ATR nhỏ, chờ breakout"
+  ]
+}

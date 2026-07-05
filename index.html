@@ -57,8 +57,8 @@
       </header>
 
       <section class="demo-bar">
-        <span>DEMO</span>
-        <p>Dữ liệu xem trước</p>
+        <span id="modeBadge">DEMO</span>
+        <p id="modeText">Dữ liệu xem trước</p>
         <button>Đăng nhập</button>
       </section>
 
@@ -149,26 +149,28 @@
         <section class="bot-block">
           <div class="bot-config">
             <h2>Cấu hình Bot</h2>
-            <p>2 lệnh đang mở</p>
-            <span>◷ 28d 14h 32m</span>
-            <button id="botRun">▮▮ Đang chạy</button>
+            <p id="botOpenCount">2 lệnh đang mở</p>
+            <span id="botUpdated">◷ 28d 14h 32m</span>
+            <span class="bot-live offline" id="botLive"><i></i><em>Bot offline</em></span>
+            <button id="botToggle" class="bot-toggle running">▮▮ Dừng</button>
           </div>
           <div class="console-machine" aria-hidden="true"></div>
           <img class="console-robot" src="assets/ChatGPT Image 21_42_17 21 thg 6, 2026-Photoroom.png" alt="" />
           <div class="bot-numbers">
             <div>
-              <span>Tổng PnL</span>
-              <b class="positive">+385990.57</b>
+              <span id="botStat1Label">Tổng PnL</span>
+              <b id="botStat1" class="positive">+385990.57</b>
             </div>
             <div>
-              <span>ROI</span>
-              <b class="positive">+274.94%</b>
+              <span id="botStat2Label">ROI</span>
+              <b id="botStat2" class="positive">+274.94%</b>
             </div>
             <div>
-              <span>Drawdown</span>
-              <b class="negative">-12.12%</b>
+              <span id="botStat3Label">Drawdown</span>
+              <b id="botStat3" class="negative">-12.12%</b>
             </div>
           </div>
+          <ul class="bot-events" id="botEvents" hidden></ul>
         </section>
 
         <section class="calendar-block">

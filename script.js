@@ -137,15 +137,127 @@
     });
   });
 
-  /* Bot run / pause toggle */
-  const botRun = document.getElementById("botRun");
-  if (botRun) {
-    botRun.addEventListener("click", () => {
-      const justPaused = botRun.classList.toggle("paused");
-      botRun.textContent = justPaused ? "▶ Tiếp tục" : "▮▮ Đang chạy";
-      botRun.style.background = justPaused
+  /* Bot start / stop toggle */
+  const botToggle = document.getElementById("botToggle");
+  if (botToggle) {
+    botToggle.addEventListener("click", async () => {
+      const isRunning = botToggle.classList.contains("running");
+      const newStatus = isRunning ? "stopped" : "running";
+      botToggle.classList.toggle("running");
+      botToggle.textContent = isRunning ? "▶ Bắt đầu" : "▮▮ Dừng";
+      botToggle.style.background = isRunning
         ? "linear-gradient(#f0b868, #c57e32)"
         : "linear-gradient(#43efa0, #18b96c)";
+      try {
+        await fetch("bot/bot_command.json", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: newStatus }),
+        });
+      } catch (e) {
+        console.warn("Cannot write bot command (read-only server)", e);
+      }
     });
   }
+
+  /* ── Live bot status — đọc bot/bot_status.json do bot Python ghi ── */
+  const BOT_STATUS_URL = "bot/bot_status.json";
+  const BOT_POLL_MS = 5000;
+  const $id = (id) => document.getElementById(id);
+
+  const fmtMoney = (n) =>
+    n == null ? "--" : Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 });
+
+  function setStat(slot, label, value, cls) {
+    const l = $id(`botStat${slot}Label`), v = $id(`botStat${slot}`);
+    if (!l || !v) return;
+    l.textContent = label;
+    v.textContent = value;
+    v.className = cls;
+  }
+
+  function renderBotStatus(s) {
+    const live = $id("botLive");
+    if (live) {
+      live.classList.remove("offline");
+      live.classList.toggle("halted", !!s.halted);
+      live.querySelector("em").textContent = s.halted
+        ? "Đã dừng (kill-switch)"
+        : "Bot online";
+    }
+
+    const toggle = $id("botToggle");
+    if (toggle) {
+      const isRunning = s.running !== false && !s.halted;
+      toggle.classList.toggle("running", isRunning);
+      toggle.textContent = isRunning ? "▮▮ Dừng" : "▶ Bắt đầu";
+      toggle.style.background = isRunning
+        ? "linear-gradient(#43efa0, #18b96c)"
+        : "linear-gradient(#f0b868, #c57e32)";
+    }
+
+    const badge = $id("modeBadge");
+    if (badge) {
+      badge.textContent = s.mode || "DEMO";
+      badge.classList.toggle("live", s.mode === "LIVE");
+    }
+    const modeText = $id("modeText");
+    const updatedAt = (s.updated || "").replace("T", " ");
+    const aiMode = s.ai_mode ? ` · Mode: ${s.ai_mode}` : "";
+    if (modeText) modeText.textContent = `Bot ${s.mode === "LIVE" ? "LIVE" : "demo"}${aiMode} · cập nhật ${updatedAt}`;
+
+    const positions = s.open_positions || [];
+    const count = $id("botOpenCount");
+    if (count) count.textContent = `${positions.length} lệnh đang mở`;
+    const updated = $id("botUpdated");
+    if (updated) updated.textContent = `◷ ${updatedAt.split(" ")[1] || updatedAt}`;
+
+    const pl = Number(s.daily_pl_percent) || 0;
+    setStat(1, "Balance", fmtMoney(s.balance), "");
+    setStat(2, "Equity", fmtMoney(s.equity), "");
+    setStat(3, "PnL Ngày", `${pl >= 0 ? "+" : ""}${pl.toFixed(2)}%`, pl >= 0 ? "positive" : "negative");
+
+    const list = $id("botEvents");
+    if (list) {
+      const items = (s.events || []).slice(-3).reverse();
+      list.hidden = items.length === 0;
+      list.innerHTML = items.map((e) => `<li>${String(e)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</li>`).join("");
+    }
+  }
+
+  function renderBotOffline() {
+    const live = $id("botLive");
+    if (live) {
+      live.classList.add("offline");
+      live.classList.remove("halted");
+      live.querySelector("em").textContent = "Bot offline — dữ liệu demo";
+    }
+  }
+
+  async function pollBotStatus() {
+    try {
+      const r = await fetch(BOT_STATUS_URL, { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      const s = await r.json();
+
+      // Kiểm tra bot_command.json để xem nút stop/start
+      try {
+        const cmdRes = await fetch("bot/bot_command.json", { cache: "no-store" });
+        if (cmdRes.ok) {
+          const cmd = await cmdRes.json();
+          s.running = cmd.status !== "stopped";
+        }
+      } catch (e) {
+        // Nếu không đọc được file, cứ dùng s.running từ bot_status.json
+      }
+
+      renderBotStatus(s);
+    } catch {
+      renderBotOffline();
+    }
+  }
+
+  pollBotStatus();
+  setInterval(pollBotStatus, BOT_POLL_MS);
 })();

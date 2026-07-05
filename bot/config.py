@@ -16,18 +16,20 @@ TIMEFRAME = "M15"                  # khung nến: M5, M15, M30, H1, H4
 LOOP_SECONDS = 60                  # chu kỳ quét (giây)
 
 # ── Quản trị rủi ro (KHÔNG bỏ qua) ─────────────────────────
-RISK_PERCENT = 0.5                 # % vốn rủi ro mỗi lệnh (0.5 = 0.5%)
-SL_ATR_MULT = 1.5                  # Stop Loss = ATR * hệ số
-TP_ATR_MULT = 2.0                  # Take Profit = ATR * hệ số (RR ~1.33)
+RISK_PERCENT = 2.0                 # % vốn rủi ro mỗi lệnh (2.0 = 2%)
+SL_PERCENT = 1.0                   # Stop Loss = 1% cách giá entry
+TP_PERCENT = 2.0                   # Take Profit = 2% cách giá entry (RR 1:2)
 MAX_OPEN_POSITIONS = 2             # số lệnh mở tối đa cùng lúc
 MAX_DAILY_LOSS_PERCENT = 3.0       # lỗ trong ngày vượt ngưỡng này -> ngừng bot
 MAGIC = 777001                     # ID nhận diện lệnh của bot
 
 # ── AI phân tích (Ollama local) ────────────────────────────
-AI_ENABLED = True                  # dùng AI xác nhận tín hiệu
+AI_ENABLED = True                  # dùng AI phân tích/xác nhận
 AI_URL = "http://localhost:11434/api/generate"
-AI_MODEL = "qwen2.5-coder:7b"      # hoặc deepseek-r1:8b cho phân tích
-AI_CONFIRM_REQUIRED = True         # True = AI phải đồng ý mới vào lệnh
+AI_MODE = "analyst"                # "analyst" = AI phân tích → buy/sell/hold
+                                   # "confirm" = AI chỉ xác nhận tín hiệu (chế độ cũ)
+AI_ANALYST_MODEL = "deepseek-r1:8b"   # model phân tích thị trường
+AI_CONFIDENCE_THRESHOLD = 70       # chỉ vào lệnh khi AI >= 70% tự tin
 
 # ── Xuất trạng thái cho dashboard Lunox ────────────────────
 STATUS_JSON = "bot_status.json"    # dashboard đọc file này
