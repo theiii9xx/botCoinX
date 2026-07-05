@@ -57,20 +57,40 @@
       </header>
 
       <section class="demo-bar">
-        <span>DEMO</span>
-        <p>Dữ liệu xem trước</p>
+        <span id="modeBadge">DEMO</span>
+        <p id="modeText">Dữ liệu xem trước</p>
         <button>Đăng nhập</button>
       </section>
 
       <section class="stats-row">
         <article class="metric-card pnl-card">
-          <div>
-            <span>PnL 7 ngày</span>
-            <strong class="positive">+330590.67</strong>
-            <small>Trong tuần: +9722.53</small>
+          <div class="card-inner">
+            <div class="card-front">
+              <div>
+                <span>PnL 7 ngày</span>
+                <strong class="positive">+330590.67</strong>
+                <small>Trong tuần: +9722.53</small>
+              </div>
+              <em>Lãi</em>
+              <img class="pnl-robot" src="assets/pnl-robot-Photoroom.png" alt="" />
+            </div>
+            <div class="card-back">
+              <p class="back-label">Chi tiết 7 ngày</p>
+              <div class="daily-pnl">
+                <div><b class="positive">+48.2K</b><span>T2</span></div>
+                <div><b class="negative">-11.3K</b><span>T3</span></div>
+                <div><b class="positive">+62.5K</b><span>T4</span></div>
+                <div><b class="positive">+84.9K</b><span>T5</span></div>
+                <div><b class="positive">+59.7K</b><span>T6</span></div>
+                <div><b class="negative">-23.2K</b><span>T7</span></div>
+                <div><b class="positive">+109.7K</b><span>CN</span></div>
+              </div>
+              <div class="back-total">
+                <span>Tổng 7 ngày</span>
+                <strong class="positive">+330,590.67</strong>
+              </div>
+            </div>
           </div>
-          <em>Lãi</em>
-          <img class="pnl-robot" src="assets/pnl-robot-Photoroom.png" alt="" />
         </article>
         <article class="metric-card">
           <span>Tổng lệnh</span>
@@ -129,26 +149,28 @@
         <section class="bot-block">
           <div class="bot-config">
             <h2>Cấu hình Bot</h2>
-            <p>2 lệnh đang mở</p>
-            <span>◷ 28d 14h 32m</span>
-            <button id="botRun">▮▮ Đang chạy</button>
+            <p id="botOpenCount">2 lệnh đang mở</p>
+            <span id="botUpdated">◷ 28d 14h 32m</span>
+            <span class="bot-live offline" id="botLive"><i></i><em>Bot offline</em></span>
+            <button id="botToggle" class="bot-toggle running">▮▮ Dừng</button>
           </div>
           <div class="console-machine" aria-hidden="true"></div>
           <img class="console-robot" src="assets/ChatGPT Image 21_42_17 21 thg 6, 2026-Photoroom.png" alt="" />
           <div class="bot-numbers">
             <div>
-              <span>Tổng PnL</span>
-              <b class="positive">+385990.57</b>
+              <span id="botStat1Label">Tổng PnL</span>
+              <b id="botStat1" class="positive">+385990.57</b>
             </div>
             <div>
-              <span>ROI</span>
-              <b class="positive">+274.94%</b>
+              <span id="botStat2Label">ROI</span>
+              <b id="botStat2" class="positive">+274.94%</b>
             </div>
             <div>
-              <span>Drawdown</span>
-              <b class="negative">-12.12%</b>
+              <span id="botStat3Label">Drawdown</span>
+              <b id="botStat3" class="negative">-12.12%</b>
             </div>
           </div>
+          <ul class="bot-events" id="botEvents" hidden></ul>
         </section>
 
         <section class="calendar-block">
