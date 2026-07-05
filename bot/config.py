@@ -17,8 +17,8 @@ LOOP_SECONDS = 60                  # chu kỳ quét (giây)
 
 # ── Quản trị rủi ro (KHÔNG bỏ qua) ─────────────────────────
 RISK_PERCENT = 2.0                 # % vốn rủi ro mỗi lệnh (2.0 = 2%)
-SL_PERCENT = 1.0                   # Stop Loss = 1% cách giá entry
-TP_PERCENT = 2.0                   # Take Profit = 2% cách giá entry (RR 1:2)
+SL_PERCENT = 2.0                   # Stop Loss = 2% cách giá entry
+TP_PERCENT = 4.0                   # Take Profit = 4% cách giá entry (RR 1:2)
 MAX_OPEN_POSITIONS = 2             # số lệnh mở tối đa cùng lúc
 MAX_DAILY_LOSS_PERCENT = 3.0       # lỗ trong ngày vượt ngưỡng này -> ngừng bot
 MAGIC = 777001                     # ID nhận diện lệnh của bot
